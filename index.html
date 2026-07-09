@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Device Communication Simulator | OS I/O Techniques</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header Section -->
+      <header class="header">
+        <h1 class="title">
+          <span class="highlight">🖥️ Device Communication</span> Simulator
+        </h1>
+        <p class="subtitle">
+          Demonstrating Polling, Interrupts, and DMA - Operating System I/O
+          Management Techniques
+        </p>
+      </header>
+
+      <!-- System Architecture Diagram -->
+      <div class="architecture-section">
+        <h2 class="section-title">🏛️ System Architecture</h2>
+        <div class="architecture-diagram">
+          <div class="component cpu">
+            <div class="component-icon">⚡</div>
+            <div class="component-name">CPU</div>
+            <div class="component-desc">Central Processing Unit</div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="component memory">
+            <div class="component-icon">💾</div>
+            <div class="component-name">Memory</div>
+            <div class="component-desc">RAM / Data Storage</div>
+          </div>
+          <div class="arrow">↔</div>
+          <div class="component io-module">
+            <div class="component-icon">🔌</div>
+            <div class="component-name">I/O Module</div>
+            <div class="component-desc">System Bridge</div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="component device">
+            <div class="component-icon">⌨️</div>
+            <div class="component-name">I/O Device</div>
+            <div class="component-desc">Peripheral Hardware</div>
+          </div>
+        </div>
+        <div class="bus-info">
+          <span class="bus-tag">📡 Address Bus</span>
+          <span class="bus-tag">📊 Data Bus</span>
+          <span class="bus-tag">🎮 Control Bus</span>
+        </div>
+      </div>
+
+      <!-- I/O Techniques Section -->
+      <div class="techniques-section">
+        <h2 class="section-title">⚙️ I/O Communication Techniques</h2>
+        <div class="techniques-grid">
+          <div class="technique-card polling" data-tech="polling">
+            <div class="tech-icon">🟡</div>
+            <h3>Polling</h3>
+            <p>CPU continuously checks device status using Ready Bit</p>
+            <div class="tech-status">
+              <span class="status-badge">CPU Utilization: Low</span>
+              <span class="status-badge">Efficiency: ⭐⭐</span>
+            </div>
+          </div>
+          <div class="technique-card interrupt" data-tech="interrupt">
+            <div class="tech-icon">🔵</div>
+            <h3>Interrupts</h3>
+            <p>Device signals CPU when ready - Efficient CPU usage</p>
+            <div class="tech-status">
+              <span class="status-badge">CPU Utilization: Medium</span>
+              <span class="status-badge">Efficiency: ⭐⭐⭐⭐</span>
+            </div>
+          </div>
+          <div class="technique-card dma" data-tech="dma">
+            <div class="tech-icon">🔴</div>
+            <h3>DMA</h3>
+            <p>Direct Memory Access - No CPU involvement</p>
+            <div class="tech-status">
+              <span class="status-badge">CPU Utilization: High</span>
+              <span class="status-badge">Efficiency: ⭐⭐⭐⭐⭐</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator Control Panel -->
+      <div class="simulator-section">
+        <h2 class="section-title">🎮 Simulation Control Panel</h2>
+
+        <!-- Technique Selector -->
+        <div class="technique-selector">
+          <label>Select I/O Technique:</label>
+          <div class="selector-buttons">
+            <button class="tech-btn active" data-mode="polling">
+              🟡 Polling Mode
+            </button>
+            <button class="tech-btn" data-mode="interrupt">
+              🔵 Interrupt Mode
+            </button>
+            <button class="tech-btn" data-mode="dma">🔴 DMA Mode</button>
+          </div>
+        </div>
+
+        <!-- Simulation Parameters -->
+        <div class="sim-params">
+          <div class="param-group">
+            <label>Data Size (bytes):</label>
+            <input type="range" id="dataSize" min="1" max="100" value="50" />
+            <span id="dataSizeValue">50</span> bytes
+          </div>
+          <div class="param-group">
+            <label>Simulation Speed:</label>
+            <input type="range" id="speed" min="1" max="10" value="5" />
+            <span id="speedValue">Normal</span>
+          </div>
+          <button class="btn-run" id="runSimulation">▶️ Run Simulation</button>
+          <button class="btn-reset" id="resetSimulation">🔄 Reset</button>
+        </div>
+
+        <!-- Visualization Area -->
+        <div class="visualization-area">
+          <div class="vis-header">
+            <h3>📊 Data Transfer Visualization</h3>
+            <div id="techniqueInfo" class="technique-info-display"></div>
+          </div>
+
+          <!-- CPU Status -->
+          <div class="status-card cpu-status">
+            <div class="status-header">
+              <span class="status-icon">⚡</span>
+              <span>CPU Status</span>
+            </div>
+            <div class="status-bar">
+              <div
+                class="status-fill"
+                id="cpuUsageFill"
+                style="width: 0%"
+              ></div>
+            </div>
+            <div class="status-details">
+              <span>Usage: <span id="cpuUsage">0</span>%</span>
+              <span>Cycles: <span id="cpuCycles">0</span></span>
+            </div>
+          </div>
+
+          <!-- Device Status -->
+          <div class="status-card device-status">
+            <div class="status-header">
+              <span class="status-icon">⌨️</span>
+              <span>Device Status</span>
+            </div>
+            <div class="status-bar">
+              <div class="status-fill" id="deviceFill" style="width: 0%"></div>
+            </div>
+            <div class="status-details">
+              <span
+                >Ready Bit:
+                <span id="readyBit" class="ready-bit-inactive">OFF</span></span
+              >
+              <span
+                >Transferred: <span id="transferred">0</span>/<span
+                  id="totalData"
+                  >0</span
+                >
+                bytes</span
+              >
+            </div>
+          </div>
+
+          <!-- DMA Controller (shown only in DMA mode) -->
+          <div
+            class="status-card dma-status"
+            id="dmaStatus"
+            style="display: none"
+          >
+            <div class="status-header">
+              <span class="status-icon">🔴</span>
+              <span>DMA Controller</span>
+            </div>
+            <div class="status-details">
+              <span>Status: <span id="dmaState">Idle</span></span>
+              <span>Bus Mastering: Active</span>
+            </div>
+          </div>
+
+          <!-- Data Flow Animation -->
+          <div class="data-flow">
+            <div class="flow-item" id="flowCpu">CPU</div>
+            <div class="flow-arrow" id="arrow1">→</div>
+            <div class="flow-item" id="flowMemory">Memory</div>
+            <div class="flow-arrow" id="arrow2">→</div>
+            <div class="flow-item" id="flowIO">I/O Module</div>
+            <div class="flow-arrow" id="arrow3">→</div>
+            <div class="flow-item" id="flowDevice">Device</div>
+          </div>
+        </div>
+
+        <!-- Log Section -->
+        <div class="log-section">
+          <h3>📝 Simulation Log</h3>
+          <div class="log-container" id="logContainer">
+            <div class="log-entry system">
+              🖥️ System initialized. Ready to simulate I/O techniques.
+            </div>
+            <div class="log-entry system">📌 Current Mode: Polling</div>
+          </div>
+          <button class="btn-clear-log" id="clearLog">Clear Log</button>
+        </div>
+      </div>
+
+      <!-- Theory Section -->
+      <div class="theory-section">
+        <h2 class="section-title">📚 Operating System Concepts</h2>
+        <div class="theory-grid">
+          <div class="theory-card">
+            <h3>🔄 OS as Resource Manager</h3>
+            <p>
+              Allocates CPU time, memory space, and I/O devices ensuring fair
+              usage, protection, and synchronization.
+            </p>
+          </div>
+          <div class="theory-card">
+            <h3>⚙️ System Calls</h3>
+            <p>
+              Interface between user programs and OS - handles file operations,
+              device access, and process control.
+            </p>
+          </div>
+          <div class="theory-card">
+            <h3>🔌 Device Driver</h3>
+            <p>
+              Software that enables OS to communicate with hardware controllers,
+              providing device independence.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>
+          Device Communication Simulator | Demonstrating Polling, Interrupts &
+          DMA Techniques
+        </p>
+        <p>Operating Systems Project - I/O Management Simulation</p>
+      </footer>
+    </div>
+
+    <script src="simulator.js"></script>
+  </body>
+</html>
